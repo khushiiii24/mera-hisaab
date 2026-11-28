@@ -1,218 +1,272 @@
-# Mera Hisaab
+<div align="center">
 
-A voice-first wage record for daily-wage construction workers. The worker speaks in Hindi, Bhojpuri, Odia or English, and the app keeps track of the days he worked, the advances he took, the payments he got and the money he is still owed. When the contractor pays less than expected, the worker has a dated record, and can send it on WhatsApp as a picture.
+# 📒 Mera Hisaab
 
-**No API keys are needed.** Everything runs in the browser, and the records stay on the phone.
+### Bolo, aur hisaab likh jaaye. *Speak, and your wage record writes itself.*
 
-## Run it
+A voice-first wage ledger for India's daily-wage construction workers.<br>
+Speak in **Hindi, Bhojpuri, Odia or English**. No typing, no reading needed, no sign-up, no internet bill.
 
-```bash
-docker compose up --build
-```
+**[▶ Open the live app](https://meraa-hisaab.vercel.app/)** &nbsp;·&nbsp; [Run it yourself](#-run-it-yourself) &nbsp;·&nbsp; [How it works](#-how-it-works-inside)
 
-Then open **http://localhost:8080** in **Google Chrome**.
+![No API keys](https://img.shields.io/badge/API%20keys-none%20needed-2a6a48)
+![Languages](https://img.shields.io/badge/languages-Hindi%20%C2%B7%20Bhojpuri%20%C2%B7%20Odia%20%C2%B7%20English-9e1b32)
+![Docker](https://img.shields.io/badge/docker%20compose-one%20command-2b4e8c)
+![Offline](https://img.shields.io/badge/works-offline%20(PWA)-a86c0c)
+![Tests](https://img.shields.io/badge/tests-40%20passing-2a6a48)
 
-Without Docker (Node 20 or newer):
+<img src="docs/laptop.jpg" alt="Mera Hisaab on a laptop: the balance written as a ledger sum, the week's attendance, action buttons and example sentences" width="900">
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-```
+</div>
 
-Voice input needs Google Chrome (Android or desktop). Firefox does not support it, and Edge often refuses with "language not supported". The microphone works on `localhost`; a hosted copy needs HTTPS.
+---
 
-## The look: his own bahi-khata
+## 🧱 The problem
 
-The contractor keeps a register; now the worker has his own. The whole app is drawn as a ledger book:
+Rameshji lays bricks on two or three sites a month. His contractor keeps a register; **Rameshji keeps nothing.** At the end of the week:
 
-- **Cover and pages**: crimson cloth with gold foil for the cover (language screen, guide, laptop sidebar, phone top bar), ruled paper with a red double margin for every page.
-- **Money is handwritten**: every amount is written in ink (Kalam, a handwriting face with Devanagari): green for what he earned, red for what he took.
-- **The balance is a sum**: earnings, minus advances, minus payments, a line, then the balance, double-underlined the way accountants mark a total. Anyone can check the arithmetic.
-- **Attendance like a muster roll**: the week is a register row with handwritten ✓ for a full day and ½ for a half day.
-- **Ledger rows**: each entry sits on a ruled line with its date in the margin.
-- **The stamp**: when an entry is saved, a rubber stamp **पक्का** (*Saved*) thumps onto the reply; settling up stamps **बराबर** (*Settled*).
-- **Wax-seal mic** in crimson and gold; it turns gold while it hears words, which appear as handwriting on a slip of ledger paper.
-- **Laptop**: the sidebar is the book's spine, and the home screen opens as a two-page spread with a gutter down the middle.
-- **Night ledger**: dark mode turns the pages indigo with chalk-white ink.
-- **The share card** is a page torn from the book: cover band, ruled lines, the sum, each entry, and a dated stamp.
+- he can't remember which days he worked, or for whom,
+- advances taken from the contractor get forgotten or argued over,
+- and when he is paid less than he's owed, he has no proof.
 
-Type: two font families only. Baloo (Baloo 2 for Devanagari and Latin, its Baloo Bhaina 2 cut for Odia) for every title, label and button, and Kalam for the handwritten money. Both are bundled, so nothing is fetched from the internet.
+Most ledger apps assume he can read, type and pay for data. Many workers can't comfortably do any of these. But **everyone can speak**, and almost everyone has a cheap Android phone with WhatsApp.
 
-## First time it opens
+## 💡 The idea
 
-1. **Choose a language**: Hindi, Bhojpuri, Odia or English. Each button speaks its own name, so it can be picked without reading.
-2. **A four-step guide** explains what the app is for, how to speak, how to fix mistakes and how to share the record. Each step is read aloud. It can be skipped, and replayed later from the Help tab.
-3. **Setup**: the worker says or types his name, picks his usual day's wage (₹500 to ₹900 here, anything from ₹300 to ₹1,500 in Settings), and allows the microphone.
+**Mera Hisaab is the worker's own *bahi-khata* (ledger book), filled in by voice.**
 
-A demo week is preloaded (3 days at ₹700 before today), so the screens are never empty during a demo. **Settings → Reset demo** brings it back.
+> 🗣️ *"Aaj Sharma ji ki site pe poora din kiya, 700 rupaye."*
+>
+> 📒 *"Aaj Sharma ji ki site, poora din, 700 rupaye. Sahi hai?"* &nbsp;→ 🗣️ *"Haan"* &nbsp;→ 📒 **पक्का** *(stamped and saved)*
 
-## How to speak
+Every amount is read back before it is saved. The balance is always one tap, or one question, away. When there's a dispute, he sends a dated **ledger card** to the contractor on WhatsApp.
 
-**Tap the green mic once and speak.** It stops by itself when the worker pauses (about 1.5 seconds of quiet). There is nothing to hold. Tap again to stop early. On a laptop, the **Space** key does the same.
+---
 
-While listening, the screen shows the words as they are heard, a live sound ring, and a short reminder of what to say. Every amount is read back with "Sahi hai?" and saved only after "haan" or the green button.
+## 📱 How to use it (3 steps)
 
-## The four tabs
+| | Step | What happens |
+|:-:|---|---|
+| **1** | **Tap the red mic once** | It listens. No need to hold the button. It stops by itself when you pause. On a laptop, press `Space`. |
+| **2** | **Say it in your own words** | *"Thekedar se 500 liye"*, *"Aaj aadha din kiya"*, *"Kitna banta hai?"*. Your words appear on screen as handwriting while you speak. |
+| **3** | **Confirm** | The app repeats the amount and asks *"Sahi hai?"*. Say **haan** (or tap ✓) and it's stamped **पक्का**. Say **nahi** and it asks only for the amount again. |
 
-| Tab | What it is for |
-|---|---|
-| **Home** | Money still owed, in large type, with the sum written out (earned − advances − payments). A week strip shows each day as full, half or no work. Four big tiles (work, advance, payment, send) open picture forms for people who prefer not to speak. Recent entries and example sentences sit below. |
-| **Chat** | The whole conversation as voice notes, like WhatsApp. Each reply can be replayed. Quick buttons for balance, send, undo and help. |
-| **Record** (हिसाब) | The totals, an **earnings graph** (one bar per day for the last 7 to 14 days, the daily wage as a dashed line, half days hatched, and dots under the days money was taken), and a **site-wise split** (for each site: days worked, earned, received, and what it still owes, with a bar showing how much has been paid). Then every entry, grouped by week, with filters. Tap any entry to change or delete it. **Settle up** records the remaining balance as paid. |
-| **Help** (मदद) | How to use the app in three steps, example sentences grouped by task (each can be heard or tried with one tap), common questions, the guide, and installing the app on the phone. |
+<div align="center">
+<img src="docs/phone-flow.jpg" alt="Phone screens: choosing a language, the home ledger, the listening screen with handwritten words, and a saved reply with the पक्का stamp" width="900">
+<br><sub>Choose a language → home ledger → listening → saved with a stamp</sub>
+</div>
 
-Replies appear in a panel over whichever screen is open, so the worker never has to switch to the chat to see what the app understood.
+### 🗣️ Things you can say
 
-## Try the voice flow
+| To do this | Say (Hindi) | Or in English |
+|---|---|---|
+| Log a work day | *Aaj Sharma ji ki site pe poora din kiya, 700 rupaye* | *Today I worked a full day at Sharma ji's site, 700 rupees* |
+| Log a half day | *Aaj aadha din kiya* | *Worked half day today* |
+| Advance taken | *Thekedar se 500 liye* / *Sharma ji se 500 liye* | *Took 500 advance from the contractor* |
+| Payment received | *Aaj 2,000 mile* | *Got 2,000 today* |
+| Ask the balance | *Kitna banta hai?* | *How much do I get?* |
+| Send the card | *Hisaab bhejo* | *Send my record* |
+| Undo a mistake | *Galat hai, kaat do* | *Wrong, delete it* |
+| Settle up | *Poora hisaab mil gaya* | *Got the full balance* |
+| Get help | *Madad* | *Help* |
 
-Say these in order (Hindi shown in English letters; Devanagari works the same):
+The same sentences work in **Bhojpuri** (*केतना बनत बा?*) and **Odia** (*ମୋର କେତେ ବାକି ଅଛି?*), and in any mix: *"aaj full day kiya, seven hundred"* works too.
 
-| You say | Mera Hisaab replies |
-|---|---|
-| Aaj Sharma ji ki site pe poora din kiya, 700 rupaye | Aaj Sharma ji ki site, poora din, 700 rupaye. Sahi hai? |
-| haan | Likh liya. Is hafte 4 din, 2,800 rupaye. |
-| Thekedar se 500 liye → haan | 500 advance likh liya. Ab baaki 2,300. |
-| Aaj 2,000 mile → haan | 2,000 payment likh liya. Ab baaki 300 rupaye. |
-| Kitna banta hai? | Days, earnings, advances, payments and balance, as a table and read slowly |
-| Hisaab bhejo | An image card with dates, sites, amounts and the balance, with a WhatsApp button |
-| Galat hai, kaat do → haan | Removes the last entry |
-| Pura hisaab ho gaya → haan | Records the remaining balance as paid |
-| Madad | Lists what can be said, and opens the Help tab |
-| Sharma ji se 500 liye → haan | Sharma ji se 500 rupaye advance. The advance is counted against Sharma ji's site in the site-wise split |
-| Aaj aadha din kiya | Uses half the usual wage and reads it back so it can be corrected |
+> **Don't want to speak?** Every action also has a big picture button with a number pad. Nothing *requires* voice.
 
-The same sentences work in Bhojpuri (*केतना बनत बा?*) and Odia (*ମୋର କେତେ ବାକି ଅଛି?*).
+---
 
-In English:
+## ✨ What's inside
 
-| You say | Mera Hisaab replies |
-|---|---|
-| Today I worked a full day at Sharma ji's site, 700 rupees | Today, Sharma ji's site, full day, 700 rupees. Is that right? |
-| yes | Saved. This week, 4 days, 2,800 rupees. |
-| Took 500 advance from the contractor → yes | Saved the 500 advance. You still have to get 2,300. |
-| Got 2,000 today → yes | Saved the 2,000 payment. You still have to get 300 rupees. |
-| How much do I get? | The week's days, earnings, advances, payments and balance |
-| Send my record | The share card |
-| Wrong, delete it → yes | Removes the last entry |
-| Got the full balance → yes | Records the remaining balance as paid |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Mixed speech works in every language: *"aaj full day kiya, seven hundred"* is understood the same as *"आज पूरा दिन किया, सात सौ"*.
+**🏠 Home**
+- Balance written as a **ledger sum**: earned − advances − payments, with the total double-underlined
+- This week as an **attendance row** with handwritten ✓ and ½
+- 4 big buttons: work, advance, payment, send
+- Example sentences you can **hear** or **try** with one tap
 
-**No microphone?** Use the tiles on Home, or Settings → **Type instead of speaking**.
+**📊 Record**
+- **Earnings graph** for the last 7–14 days, with the daily wage as a dashed line
+- **Site-wise split**: what each contractor owes, what he has paid, and what's still due
+- Every entry by week. Tap any entry to edit or delete it
+- **Settle up** in one tap
 
-## When things go wrong
+</td>
+<td width="50%" valign="top">
+
+**💬 Chat**
+- The whole conversation as WhatsApp-style voice notes, each one replayable
+
+**❓ Help**
+- 3-step guide, examples grouped by task, common questions, replay the intro
+
+**📤 WhatsApp card**
+- A dated ledger page: every entry, the sum, a rubber stamp
+
+**⚙️ Built for real phones**
+- Installable (PWA), **works offline** after the first visit
+- Light & **night ledger** themes, large-text mode, voice speed
+- Own script or English letters for Hindi, Bhojpuri and Odia
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+<img src="docs/record-and-card.jpg" alt="Record tab with the earnings graph and site-wise split, next to the shareable WhatsApp ledger card" width="760">
+<br><sub>Record tab (graph and site-wise split) · the card sent on WhatsApp</sub>
+</div>
+
+---
+
+## 🛡️ When things go wrong
+
+Construction sites are noisy and accents vary. The app is designed for that.
 
 | Situation | What the app does |
 |---|---|
-| Noise or a weak recognition (confidence below 0.6) | "Awaaz saaf nahi aayi, ek baar phir boliye." After two failed tries it opens the picture form with a number pad |
-| Any amount | Always repeated with "Sahi hai?" before saving. On "nahi" it asks only for the amount again |
-| A day's amount over ₹2,000 | "2,700 bola ya 700?" with both amounts as buttons |
-| Mixed languages ("aaj site pe full day kiya, seven hundred") | Understood. Replies always come in the chosen language |
-| Numbers said different ways | "saat sau", "700", "seven hundred", "साढ़े सात सौ", "dhai hazaar", "ସାତ ଶହ" all work |
-| Missing amount | Asks only "Kitne rupaye?" |
-| No site named | Uses the last site and says so |
-| Same date logged twice | "Aaj ka din pehle hi likha hai. Doosri site thi?" |
-| Mic tapped and nothing said | Stops after 7 seconds with a short hint, no error |
-| Microphone blocked | Explains how to allow it, and opens the picture form |
-| Odia recognition not available in this Chrome | Switches to Hindi recognition and says so |
-| No internet | Picture forms, the record, the balance and the share card all keep working (the app is cached for offline use) |
+| 🔊 Noise / unclear voice (confidence < 0.6) | *"Awaaz saaf nahi aayi, ek baar phir boliye."* After **2 misses** it opens picture buttons and a number pad |
+| 💰 Any amount | Always read back with *"Sahi hai?"* before saving |
+| ❌ User says "nahi" | Asks **only** for the amount again, not the whole sentence |
+| 🔢 Day amount over ₹2,000 | *"2,700 bola ya 700?"* with both amounts as buttons |
+| 🏗️ No site mentioned | Uses the last site and says so |
+| 📅 Same day logged twice | *"Aaj ka din pehle hi likha hai. Doosri site thi?"* |
+| 🔇 Mic tapped, nothing said | Stops after 7 seconds with a gentle hint |
+| 🎤 Mic blocked / 📶 no internet | Explains what to do; picture buttons keep working offline |
+| 🔤 Numbers said any way | *saat sau · 700 · seven hundred · साढ़े सात सौ · dhai hazaar · ସାତ ଶହ* |
 
-## Money from more than one contractor
+---
 
-Workers often work for two or three contractors in the same month. Advances and payments can now be linked to a site:
+## 🎨 Design: his own *bahi-khata*
 
-- **By voice**: "Sharma ji se 500 liye", "aaj Gupta ji se 2000 mile", "got 2,000 from Gupta ji". A name said slightly differently ("Sharma", "sharma ji") is matched to the site already in the book. "Thekedar se 500 liye" stays unlinked, because it names no one.
-- **In the forms**: advance and payment forms have an optional "from which site?" row.
-- **In the Record tab**: each site shows its own balance. Money not linked to any site is listed on its own line, so the per-site figures never hide it, and the lines always add up to the overall balance.
+The contractor keeps a register. Now the worker has his own. The whole app is drawn as a ledger book:
 
-## Built for the phones these workers have
+- **Crimson cloth cover** for the language screen, guide and app bar, and **ruled paper with a red margin** for every page
+- **Money is handwritten** in ink: green for what he earned, red for what he took
+- A **rubber stamp** lands on every saved entry: **पक्का** · *Saved* · **बराबर** when settled
+- The **mic is a wax seal**; while listening, your words appear as handwriting on a slip of paper
+- **Two fonts only:** *Baloo* (with its Odia cut) for everything you read and tap, *Kalam* for handwritten money. Both are bundled, so no font is downloaded
 
-- **Installable**: on Android Chrome, "Add to home screen" installs it like an app (manifest, icons and a service worker are included). After the first visit it opens without internet.
-- **Large text** option, high-contrast light and dark themes (follows the phone, or switch by hand), and screens that work down to 360px wide.
-- **Four languages, two scripts**: Hindi, Bhojpuri and Odia can show their own script or the same words in English letters; English is a full language of its own, for workers who read English or are more comfortable with it.
-- **Voice speed** control, and every reply is spoken as well as shown with icons.
+<div align="center">
+<img src="docs/night.jpg" alt="Night ledger theme: warm dark-brown pages with cream ink" width="680">
+<br><sub>Night ledger theme</sub>
+<br><br>
+<img src="docs/english-forms-help.jpg" alt="English home, the payment form with number pad, and the help screen" width="680">
+<br><sub>English · picture form with number pad · help screen</sub>
+</div>
 
-## How it works
+---
 
-```
- tap mic ──► Chrome speech recognition (hi-IN / or-IN / en-IN) ──► transcript + confidence
-             stops on its own after a pause                        │
-                                     src/lib/parser.js  ◄──────────┘
-                     rule-based understanding, returns the Round 1 JSON:
-     { intent, date, site, day_type, amount, confidence }
-                                                                   │
-                                     src/lib/engine.js  ◄──────────┘
-             conversation rules: confirm, ask only the missing piece,
-          duplicates, big-amount check, undo, settle, fallback after 2 misses
-                         │                              │
-              src/lib/ledger.js                 src/lib/messages.js
-        entries in localStorage,         replies in Hindi, Bhojpuri, Odia
-        balance = earned − advances      and English (own script or English letters)
-        − payments                                      │
-                                                src/lib/speech.js
-                                       browser voice speaks the reply
-```
+## 🚀 Run it yourself
 
-- **Understanding** (`parser.js`, `numbers.js`, `translit.js`): Devanagari, Odia script and English letters are all reduced to one spelling-tolerant form, so a single keyword list covers *पूरा / poora / pura / ପୂରା / full*. Spoken amounts are turned into numbers, including *dedh*, *dhai*, *saadhe* and *fifteen hundred*.
-- **Odia voice without an Odia voice installed**: Odia and Devanagari share the same Unicode layout, so Odia text is converted letter by letter and read by the Hindi voice.
-- **Privacy**: entries never leave the phone. The record stays private until the worker shares the card.
+**Option A: just open it** → **https://meraa-hisaab.vercel.app/** in **Google Chrome** (Android or laptop).
 
-## What it depends on
-
-| Service | Cost | If it gets costly or stops working |
-|---|---|---|
-| Chrome's built-in speech recognition | Free, no key, needs internet | The picture forms and number pad record everything without voice |
-| The browser's built-in voices | Free | Text with icons is shown under every voice note |
-| Hosting | A static site; any free static host works | It is cached on the phone after the first visit |
-
-There are no paid APIs. A later version can add an Indian-language speech service (for example Sarvam or Bhashini) for better Bhojpuri and Odia recognition, behind the same parser and engine.
-
-## Tests
+**Option B: Docker (one command)**
 
 ```bash
-npm test
+git clone https://github.com/khushiiii24/mera-hisaab.git
+cd mera-hisaab
+docker compose up --build
 ```
 
-40 tests cover the full Round 1 voice flow with its exact numbers, at least five sentences per language (Hindi, Bhojpuri, Odia, English, Hinglish), the full flow again in English, a check that every screen label and reply exists in all four languages, money linked to sites by voice, the site-wise split adding up to the balance, the graph data, spoken numbers, the ₹2,000 check, duplicates, missing pieces, settle-up, help and the picture-form fallback.
+Then open **http://localhost:8080** in Chrome. **No API keys, no `.env`, nothing to configure.**
 
-## Project structure
+**Option C: Node (for development)**
 
-```
-docker-compose.yml   one-command start (nginx on port 8080)
-Dockerfile           builds the app with Node, serves it with nginx
-nginx.conf           caching, gzip, microphone permission header
-public/              icons, web app manifest, service worker (offline)
-src/
-  App.jsx            screens, tap-to-speak, replies, speech
-  components/
-    LanguagePicker   first screen, each language speaks its name
-    Onboarding       four-step guide + name, wage and mic setup
-    Shell            sidebar (laptop), top bar, bottom tabs with mic button
-    HomeScreen       balance, week strip, action tiles, examples, recent
-    ChatScreen       voice-note conversation and quick buttons
-    HistoryScreen    totals, graph, site split, record by week, filters, settle up
-    Insights         earnings graph and site-wise split
-    HelpScreen       how to use, examples to hear or try, questions
-    VoiceOverlay     listening screen with live words and sound ring
-    ReplyPanel       the app's reply over any screen
-    EntrySheet       picture forms: work, advance, payment, edit, delete
-    SummarySheet     the share card
-    Settings         name, wage, language, script, theme, text size, voice
-  lib/
-    parser.js        rule-based understanding (spec JSON)
-    numbers.js       spoken numbers in three languages
-    translit.js      Devanagari / Odia / Roman matching
-    engine.js        conversation rules
-    ledger.js        entries, totals, balance, daily graph data, site split, demo week
-    messages.js      every reply in Hindi, Bhojpuri, Odia and English
-    strings.js       every screen label in four languages
-    speech.js        tap-to-speak recognition with auto-stop, voices
-    summaryCard.js   the shareable image card
-  styles.css         the ledger look: cover, ruled paper, ink, stamp; light and night
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # 40 tests
 ```
 
-## Known limits
+> **Browser note:** voice input uses Chrome's built-in speech recognition. Firefox doesn't support it, and Edge often refuses Indian languages. The mic works on `localhost` and on HTTPS (like the Vercel link).
 
-- The Bhojpuri and Odia lines were written for this prototype and need a native speaker's review.
-- Chrome sends audio to Google's speech service, so voice input needs internet. Odia recognition depends on Chrome supporting `or-IN`; if it doesn't, the app uses Hindi recognition. English uses `en-IN` (Indian English).
-- Voice quality depends on the voices installed on the phone or computer. Most Android phones and Windows PCs include a Hindi and an English voice.
+### 🎬 60-second demo script
+
+A demo week is preloaded (3 days × ₹700 = **₹2,100**). Say these in order:
+
+1. *"Aaj Sharma ji ki site pe poora din kiya, 700 rupaye"* → **haan** → balance **₹2,800**
+2. *"Thekedar se 500 liye"* → **haan** → **₹2,300**
+3. *"Aaj 2,000 mile"* → **haan** → **₹300**
+4. *"Kitna banta hai?"* → the full sum is read out slowly
+5. *"Hisaab bhejo"* → the WhatsApp card appears
+6. *"Galat hai, kaat do"* → **haan** → the last entry is removed
+
+**Settings → Reset demo** brings the demo week back anytime.
+
+---
+
+## ⚙️ How it works inside
+
+```mermaid
+flowchart LR
+    A["🎤 Tap mic"] --> B["Chrome speech recognition<br/>hi-IN · or-IN · en-IN"]
+    B -->|"words + confidence"| C["parser.js<br/>understands the sentence"]
+    C -->|"{ intent, date, site,<br/>day_type, amount, confidence }"| D["engine.js<br/>conversation rules"]
+    D -->|"confirm · ask only what's missing<br/>duplicate & ₹2,000 checks · undo"| E["ledger.js<br/>saved on the phone"]
+    D --> F["messages.js<br/>reply in 4 languages"]
+    F --> G["🔊 Phone's own voice<br/>speaks the reply"]
+    E --> H["📊 Home · Record · 📤 Card"]
+```
+
+- **No AI API, no server.** Understanding is rule-based and runs in the browser. Devanagari, Odia script and English letters are all reduced to one spelling-tolerant form, so one keyword list covers *पूरा · poora · pura · ପୂରା · full*.
+- **Spoken numbers** become digits: *dedh, dhai, saadhe, sava, fifteen hundred, ସାତ ଶହ*…
+- **Odia with no Odia voice installed?** Odia and Devanagari share the same Unicode layout, so Odia text is converted letter by letter and read by the Hindi voice.
+- **Private by design.** Entries live only in the phone's storage (`localStorage`). Nothing leaves the phone until the worker shares the card himself.
+
+### 💸 What it depends on, and what if that changes
+
+| Piece | Cost | If it becomes costly or stops working |
+|---|---|---|
+| Chrome speech recognition | Free, no key | Picture buttons and number pad do everything without voice. The parser can sit behind an Indian speech service (Bhashini / Sarvam) |
+| Phone's built-in voices | Free | Every reply is also shown as text with icons |
+| Hosting (Vercel / any static host) | Free tier | It's a static site; any host works, and it's cached on the phone after the first visit |
+
+---
+
+## 🗂️ Project structure
+
+```
+mera-hisaab/
+├── docker-compose.yml      one-command start (nginx on port 8080)
+├── Dockerfile              builds with Node, serves with nginx
+├── public/                 icons, web-app manifest, service worker (offline)
+├── docs/                   screenshots for this README
+└── src/
+    ├── App.jsx             screens, tap-to-speak, replies, speech
+    ├── components/         Home, Chat, Record (+ graph & site split), Help,
+    │                       voice overlay, reply slip, forms, settings, guide
+    ├── lib/
+    │   ├── parser.js       rule-based understanding → Round 1 JSON
+    │   ├── numbers.js      spoken numbers in 4 languages
+    │   ├── translit.js     Devanagari / Odia / Roman matching
+    │   ├── engine.js       conversation rules (pure, unit-tested)
+    │   ├── ledger.js       entries, balance, graph data, site split
+    │   ├── messages.js     every reply, in 4 languages × 2 scripts
+    │   ├── strings.js      every screen label, in 4 languages
+    │   ├── speech.js       recognition with auto-stop, voices
+    │   └── summaryCard.js  the WhatsApp ledger card
+    └── styles.css          the ledger look, light & night
+```
+
+**Tests (40):** the full Round 1 voice flow with exact numbers, the same flow in English, sentences in every language plus Hinglish, spoken numbers, the ₹2,000 check, duplicates, money linked to sites by voice, site balances adding up, and a check that every label and reply exists in all four languages.
+
+---
+
+## 🧭 Known limits & next steps
+
+- Bhojpuri and Odia lines were written for this prototype and **need review by native speakers**.
+- Chrome's speech service needs internet, and Odia recognition depends on Chrome's `or-IN` support (it falls back to Hindi).
+- **Next:** an Indian-language speech engine (Bhashini) for better Bhojpuri/Odia; a shared view for unions and NGOs; reminders at the end of the working day.
+
+<div align="center">
+<br>
+
+**Made for Bharat 🇮🇳: for the hands that build it.**
+
+*Scaler × Flow · Build for Bharat · Round 2*
+
+</div>
