@@ -1,0 +1,11 @@
+# One command:  docker compose up --build
+# Then open http://localhost:8080 in Google Chrome.
+# No API keys or .env file are needed.
+services:
+  web:
+    build: .
+    image: mera-hisaab:latest
+    container_name: mera-hisaab
+    ports:
+      - "8080:80"
+    restart: unless-stopped

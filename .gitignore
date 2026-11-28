@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.vscode/
+.idea/
+
+# screenshots saved while building, not part of the app
+Claude outputs/

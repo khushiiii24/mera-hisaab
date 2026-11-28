@@ -1,0 +1,5 @@
+# Keep Linux line endings so files behave the same inside Docker on Windows.
+* text=auto eol=lf
+*.png binary
+*.woff binary
+*.woff2 binary
